@@ -1,0 +1,23 @@
+# i/o file
+*.txt
+
+# motion capture data / weights / model
+*.bvh
+*.bin
+*.pt
+*.pth
+*.zip
+*.npz
+*.pkl
+
+# etc
+*.pickle
+*.pyc
+*.pyc.*
+__pycache__/
+*.prof
+*.pdf
+*.0
+*.obj
+*.mtl
+

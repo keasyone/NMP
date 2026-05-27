@@ -1,0 +1,19 @@
+model:
+  dataset: "LaFAN1"
+  except_finger: true
+  joint_type: "keyjoint"
+  const_type: "endeffector"
+  mode: "Rotnet"
+  use_contact_label: true
+  use_rotnet_loss: true
+  use_whole_speed_on_rngn_input: true
+  use_tbn: true
+  use_bn: true
+  conimp_rootupdate: true
+  conimp_model: "EWSEM"
+
+debug: true
+train_mogen: true
+train_conimp: true
+trim: 0
+fix_random_seed: false

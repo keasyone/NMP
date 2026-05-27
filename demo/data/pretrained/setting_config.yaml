@@ -1,0 +1,200 @@
+model:
+  time_window: 13
+  num_past: 6
+  num_future: 7
+  context_interval: null
+  num_experts: 8
+  layer: 3
+  hidden_size:
+    rngn: 128
+    rn: 512
+    pngn: 128
+    pn: 512
+  root_channel: 6
+  keytraj_channel: 6
+  pose_channel: 9
+  ru_channel: 4
+  mat_size: 16
+  root_traj_size: null # 동적 계산
+  keytraj_size: null
+  pose_size: null
+  input_size: null
+  rot_info_size: null
+  output_size: null
+  gt_kj_position_size: null
+  keyjoint_vel_index: null
+  rngn_input_size: null
+  pngn_input_size: null
+  rn_input_size: null
+  pn_root_channel: null
+  pn_keytraj_channel: null
+  pn_input_size: null
+  fk_rot_mask: null
+  history_size: null
+  output_rot_mask: null
+  history_mask: null
+  future_mask: null
+  vel_mask: null
+  root_rot_channel: null
+  keytraj_rot_channel: null
+  contact_channel: null
+
+training:
+  batch_size: 256
+  epochs: 150
+  keep_prob: 0.3
+  learning_rate:
+    initial: 0.0001
+    final: 1e-7
+  weight_decay: 0.0025
+  te: 10
+  tmult: 2
+  random_seed: 12347
+
+# ConstImposer 관련 설정 추가
+const_imposer:
+  hidden_size: 256
+  num_experts: null
+  gn_hidden_size: 128
+
+  ee_loss_weight: 30
+  pp_loss_weight: 1
+  rt_loss_weight: 10
+
+  # 제약 비트 확률
+  ewsem_prob_one: 0.35
+  default_prob_one: 0.3
+
+dataset:
+  const_target: null
+  const_target_f: null
+  except_finger_keyjoint_index: null
+  num_bits: null
+  fk_parents: null
+  fk_positions: null
+  joint_list: null
+  finger_index: null
+  keyjoint_index: null
+  end_effector_index: null
+  num_keyjoint: null
+  num_joint: null
+  unit_scale: null
+  height_threshold: null
+  speed_threshold: null
+
+constants:
+  zero: [0.0, 0.0, 0.0]
+  up: [0.0, 1.0, 0.0]
+  forward: [0.0, 0.0, 1.0]
+  identity: None
+
+blender:
+  eps: 1.0e-5
+  finger_euler:
+    [
+      -0.2863,
+      0.3404,
+      -0.2920,
+      -0.8433,
+      -0.0682,
+      -1.0722,
+      0.0,
+      0.0,
+      0.0,
+      -0.12,
+      -0.1359,
+      -1.6951,
+      -0.1198,
+      -0.1380,
+      -1.7124,
+      0.0,
+      0.0,
+      0.0,
+      -0.12,
+      -0.1359,
+      -1.6948,
+      -0.1198,
+      -0.1380,
+      -1.7127,
+      0.0,
+      0.0,
+      0.0,
+      -0.12,
+      -0.1359,
+      -1.6951,
+      -0.1198,
+      -0.1380,
+      -1.7124,
+      0.0,
+      0.0,
+      0.0,
+      -0.1920,
+      -0.1345,
+      -1.6862,
+      -0.1301,
+      -0.0680,
+      -1.7203,
+      0.0,
+      0.0,
+      0.0,
+      -0.1472,
+      -0.5445,
+      0.5582,
+      -0.5867,
+      -0.2356,
+      1.0365,
+      0.0,
+      0.0,
+      0.0,
+      -0.1195,
+      0.1476,
+      1.7817,
+      -0.1195,
+      0.1476,
+      1.7817,
+      0.0,
+      0.0,
+      0.0,
+      -0.1195,
+      0.1476,
+      1.7817,
+      -0.1195,
+      0.1476,
+      1.7817,
+      0.0,
+      0.0,
+      0.0,
+      -0.1195,
+      0.1476,
+      1.7817,
+      -0.1195,
+      0.1476,
+      1.7817,
+      0.0,
+      0.0,
+      0.0,
+      -0.1195,
+      0.1476,
+      1.7817,
+      -0.1195,
+      0.1476,
+      1.7817,
+      0.0,
+      0.0,
+      0.0,
+    ]
+  foot_rot_angle: 0.3269
+  colors:
+    default_body: [0.527115, 1.0, 0.854993, 1.0]
+    default_joint: [0.310693, 0.583478, 0.499991, 1.0]
+    purple_body: [0.855, 0.527, 1.0, 1.0]
+    purple_joint: [0.515, 0.323, 0.604, 1.0]
+    yellow_body: [1.0, 0.855, 0.527, 1.0]
+    yellow_joint: [0.533, 0.456, 0.283, 1.0]
+  test_file_id: ""
+
+path:
+  mocap_path: "./data/mocap/"
+  data_path: "./data/io"
+  save_path: "./data/training_results"
+  setting_path: "./data/training_results/setting.txt"
